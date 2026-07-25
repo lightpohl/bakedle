@@ -1,4 +1,4 @@
-# Bakedle
+# [Bakedle](https://bakedle.pages.dev/)
 
 Daily puzzle game: guess the baking time for recipes. 5 attempts, hints provided (⬇️ too high, ⬆️ too low, 🔴 close). Solution is a range.
 
