@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import { useDateString } from "./date";
 
 const START_DATE = new Date("07/29/2024");
-const GAME_COUNT = 58;
+const GAME_COUNT = 401;
 
 export interface Game {
   description: string;
@@ -66,7 +66,7 @@ export const useDailyGame = () => {
   const dayDifference = Math.ceil(timeDifference / (1000 * 3600 * 24));
   const gameNumber = debugGameNumber
     ? debugGameNumber
-    : `${dayDifference % GAME_COUNT}`.padStart(3, "0");
+    : `${(dayDifference % GAME_COUNT) + 1}`.padStart(3, "0");
 
   const { data, error, isLoading } = useQuery({
     queryKey: ["game", dateString],

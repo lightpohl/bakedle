@@ -56,7 +56,7 @@ export const GameDisplay = ({
 
   return (
     <div className={classes.gameDisplay}>
-      <img src={game.image} alt={classes.description} />
+      <img src={game.image} alt={game.description} />
       <p className={classes.date}>{dateString}</p>
       <p className={classes.description}>{game.description}</p>
       <p className={classes.prompt}>{game.prompt}</p>
