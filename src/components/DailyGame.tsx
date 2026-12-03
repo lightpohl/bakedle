@@ -66,19 +66,18 @@ export const DailyGame = ({
   };
 
   const onSubmit = () => {
-    const newGuesses = [...save.guesses];
-    for (let i = 0; i < newGuesses.length; i++) {
-      const guess = newGuesses[i];
+    // Copy each guess so the current save in React state is never mutated.
+    const newGuesses = save.guesses.map((guess) => ({ ...guess }));
+    const activeIndex = newGuesses.findIndex(
+      (guess) => guess.state === "ACTIVE",
+    );
 
-      if (guess.state === "ACTIVE") {
-        const isCorrectGuess = getIsCorrectGuess(guess);
-        newGuesses[i].state = isCorrectGuess ? "CORRECT" : "INCORRECT";
+    if (activeIndex > -1) {
+      const isCorrectGuess = getIsCorrectGuess(newGuesses[activeIndex]);
+      newGuesses[activeIndex].state = isCorrectGuess ? "CORRECT" : "INCORRECT";
 
-        if (!isCorrectGuess && newGuesses[i + 1]) {
-          newGuesses[i + 1].state = "ACTIVE";
-        }
-
-        break;
+      if (!isCorrectGuess && newGuesses[activeIndex + 1]) {
+        newGuesses[activeIndex + 1].state = "ACTIVE";
       }
     }
 

@@ -10,7 +10,8 @@ export const HelpDialog = ({ onClose, show }: HelpDialogProps) => {
     <Dialog title="Help" show={show} onClose={onClose}>
       <>
         <p className="warning-text">
-          Bakedle has been archived. New bakes will be added infrequently.
+          Bakedle is archived, but over 400 bakes are now in rotation, so you'll
+          get a new one every day for more than a year.
         </p>
         <p>Guess the TOTAL baking time (minutes) in 5 attempts.</p>
         <p>Each incorrect guess will help guide you in the right direction.</p>

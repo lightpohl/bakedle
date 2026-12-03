@@ -9,7 +9,7 @@ export interface Guess {
 
 export const getSolutionDirection = (
   guess: string,
-  solution: number[]
+  solution: number[],
 ): string => {
   const [, max] = solution;
 
@@ -28,23 +28,23 @@ export const getSolutionDirection = (
   return "❓";
 };
 
-const NEAR_LIMIT = 10;
+// "Close" scales with the bake: within 20% of the nearest end of the range,
+// and never less than 2 minutes, so 8-minute cookies and 2-hour breads both
+// get a fair hint.
+const NEAR_FRACTION = 0.2;
+const MIN_NEAR_MINUTES = 2;
+
 export const getIsNearSolution = (guess: string, solution: number[]) => {
   const [min, max] = solution;
+  const guessInt = parseInt(guess);
 
-  try {
-    const guessInt = parseInt(guess);
-
-    if (guessInt > max && guessInt < max + NEAR_LIMIT) {
-      return true;
-    }
-
-    if (guessInt < min && guessInt > min - NEAR_LIMIT) {
-      return true;
-    }
-  } catch (error) {
-    console.error(error);
+  if (Number.isNaN(guessInt)) {
+    return false;
   }
 
-  return false;
+  const edge = guessInt < min ? min : max;
+  const distance = guessInt < min ? min - guessInt : guessInt - max;
+  const limit = Math.max(MIN_NEAR_MINUTES, Math.round(edge * NEAR_FRACTION));
+
+  return distance > 0 && distance <= limit;
 };

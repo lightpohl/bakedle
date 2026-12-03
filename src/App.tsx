@@ -5,7 +5,8 @@ import { DailyGame } from "./components/DailyGame";
 import { HelpDialog } from "./components/HelpDialog";
 import { Spinner } from "./components/Spinner";
 import { useDailyGame } from "./utils/game";
-import { useStats } from "./utils/user";
+import { useDateString } from "./utils/date";
+import { getCurrentStreak, getStatsAfterGame, useStats } from "./utils/user";
 
 import classes from "./App.module.css";
 import { StatsDialog } from "./components/StatsDialog";
@@ -15,6 +16,7 @@ function App() {
   const [showStats, setShowStats] = useState(false);
   const { stats, updateStats } = useStats();
   const { game } = useDailyGame();
+  const dateString = useDateString();
 
   const disableKeyboard = showHelp || showStats;
 
@@ -56,32 +58,7 @@ function App() {
             activeGame={game}
             disableKeyboard={disableKeyboard}
             onGameOver={(save, hasWon) => {
-              const newStats = { ...stats };
-
-              if (hasWon) {
-                newStats.wins += 1;
-                newStats.streak += 1;
-
-                const correctGuessIndex = save.guesses.findIndex(
-                  (guess) => guess.state === "CORRECT"
-                );
-
-                if (correctGuessIndex > -1) {
-                  const key = correctGuessIndex + 1;
-                  newStats.distribution = {
-                    ...newStats.distribution,
-                    [key]: (newStats.distribution?.[key] ?? 0) + 1,
-                  };
-                }
-
-                if (newStats.streak > newStats.maxStreak) {
-                  newStats.maxStreak = newStats.streak;
-                }
-              }
-
-              newStats.played += 1;
-
-              updateStats(newStats);
+              updateStats(getStatsAfterGame(stats, save, hasWon));
             }}
           />
         ) : (
@@ -97,6 +74,7 @@ function App() {
         show={showStats}
         onClose={() => setShowStats(false)}
         stats={stats}
+        currentStreak={getCurrentStreak(stats, dateString)}
       />
       <Toaster />
     </>

@@ -63,7 +63,8 @@ export const useDailyGame = () => {
   const today = new Date(dateString);
 
   const timeDifference = today.getTime() - START_DATE.getTime();
-  const dayDifference = Math.ceil(timeDifference / (1000 * 3600 * 24));
+  // Round, not ceil: across a DST change two local midnights are 23 or 25 hours apart.
+  const dayDifference = Math.round(timeDifference / (1000 * 3600 * 24));
   const gameNumber = debugGameNumber
     ? debugGameNumber
     : `${(dayDifference % GAME_COUNT) + 1}`.padStart(3, "0");

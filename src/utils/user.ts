@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { useDateString } from "./date";
+import { addDays, useDateString } from "./date";
 import { Guess } from "./guess";
 
 export interface Save {
@@ -56,7 +56,55 @@ export interface Stats {
   streak: number;
   maxStreak: number;
   distribution: Record<number, number>;
+  /** MM/DD/YYYY of the most recent win; missing for stats saved before this was tracked. */
+  lastWonDate?: string;
 }
+
+/** The streak as it stands today: a missed day since the last win breaks it. */
+export const getCurrentStreak = (stats: Stats, dateString: string) => {
+  if (!stats.lastWonDate) {
+    return stats.streak;
+  }
+
+  const isStreakAlive =
+    stats.lastWonDate === dateString ||
+    stats.lastWonDate === addDays(dateString, -1);
+
+  return isStreakAlive ? stats.streak : 0;
+};
+
+export const getStatsAfterGame = (
+  stats: Stats,
+  save: Save,
+  hasWon: boolean,
+): Stats => {
+  const newStats = { ...stats, played: stats.played + 1 };
+
+  if (!hasWon) {
+    return { ...newStats, streak: 0 };
+  }
+
+  const correctGuessIndex = save.guesses.findIndex(
+    (guess) => guess.state === "CORRECT",
+  );
+  const key = correctGuessIndex + 1;
+  const streak =
+    !stats.lastWonDate || stats.lastWonDate === addDays(save.date, -1)
+      ? stats.streak + 1
+      : 1;
+
+  return {
+    ...newStats,
+    wins: stats.wins + 1,
+    streak,
+    maxStreak: Math.max(stats.maxStreak, streak),
+    lastWonDate: save.date,
+    distribution: {
+      ...stats.distribution,
+      [key]: (stats.distribution?.[key] ?? 0) + 1,
+    },
+  };
+};
 
 export const useStats = () => {
   const initStats = useMemo(() => {

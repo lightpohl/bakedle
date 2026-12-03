@@ -7,18 +7,24 @@ interface StatsDialogProps {
   onClose: () => void;
   show: boolean;
   stats: Stats;
+  currentStreak: number;
 }
 
-export const StatsDialog = ({ onClose, show, stats }: StatsDialogProps) => {
-  const setLength = Object.keys(stats.distribution).length;
-  const totalGuesses = Object.keys(stats.distribution).reduce((acc, curr) => {
-    const currAsNum = parseInt(curr);
-    const amountToAdd = stats.distribution[currAsNum] * currAsNum;
-    return acc + amountToAdd;
-  }, 0);
+export const StatsDialog = ({
+  onClose,
+  show,
+  stats,
+  currentStreak,
+}: StatsDialogProps) => {
+  let solvedGames = 0;
+  let totalGuesses = 0;
+  for (const [guessNumber, count] of Object.entries(stats.distribution)) {
+    solvedGames += count;
+    totalGuesses += parseInt(guessNumber) * count;
+  }
 
-  const averageGuess = setLength
-    ? parseFloat((totalGuesses / setLength).toFixed(1))
+  const averageGuess = solvedGames
+    ? parseFloat((totalGuesses / solvedGames).toFixed(1))
     : "?";
 
   return (
@@ -35,7 +41,7 @@ export const StatsDialog = ({ onClose, show, stats }: StatsDialogProps) => {
           </div>
           <div className={classes.statItem}>
             <div>Streak</div>
-            <div>{stats.streak}</div>
+            <div>{currentStreak}</div>
           </div>
         </div>
         <div className={classes.statRow}>

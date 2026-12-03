@@ -27,11 +27,14 @@ export const NumPad = ({
       if (/^[0-9]$/.test(e.key)) {
         setBlinkTarget(e.key);
         onChange(`${value}${e.key}`);
-      } else if (
-        e.key === "Enter" &&
-        (e.target as HTMLElement).tagName === "BODY"
-      ) {
-        onSubmit();
+      } else if (e.key === "Enter") {
+        const target = e.target as HTMLElement;
+        // After clicking a keypad button it keeps focus, and Enter would press
+        // it again. Treat Enter there as submit, like Enter on the page itself.
+        if (target.tagName === "BODY" || target.closest("[data-numpad]")) {
+          e.preventDefault();
+          onSubmit();
+        }
       } else if (e.key === "Backspace" && value.length) {
         setBlinkTarget(e.key);
         onChange(value.slice(0, value.length - 1));
@@ -49,12 +52,12 @@ export const NumPad = ({
 
   return (
     <>
-      <div className={classes.numPad}>
+      <div className={classes.numPad} data-numpad>
         <div
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "1" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -69,7 +72,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "2" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -84,7 +87,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "3" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -99,7 +102,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "4" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -114,7 +117,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "5" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -129,7 +132,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "6" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -144,7 +147,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "7" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -159,7 +162,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "8" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -174,7 +177,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "9" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -189,7 +192,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "0" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button
@@ -204,7 +207,7 @@ export const NumPad = ({
           className={clsx(
             classes.numPadButtonWrapper,
             blinkTarget === "Backspace" &&
-              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2)
+              (animationCount % 2 === 0 ? classes.blink1 : classes.blink2),
           )}
         >
           <button type="button" onClick={() => onChange("")}>

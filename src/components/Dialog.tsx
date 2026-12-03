@@ -29,7 +29,12 @@ export const Dialog = ({ children, onClose, show, title }: DialogProps) => {
   }, [show]);
 
   return (
-    <dialog className={classes.dialog} ref={(ref) => (dialogRef.current = ref)}>
+    <dialog
+      className={classes.dialog}
+      ref={(ref) => (dialogRef.current = ref)}
+      // Escape closes a modal <dialog> natively; keep React's `show` in sync.
+      onClose={onClose}
+    >
       <div className={classes.dialogHeader}>
         <div>{title}</div>
         <button

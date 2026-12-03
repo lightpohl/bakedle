@@ -39,28 +39,39 @@ export const ShareButton = ({ game, guesses }: ShareButtonProps) => {
             }
           }
 
-          if (
+          const isMobile =
             /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
               window.navigator.userAgent,
-            )
-          ) {
+            );
+
+          if (isMobile && typeof window.navigator.share === "function") {
             try {
               await window.navigator.share({
                 title: "BAKEDLE",
                 text: output,
                 url: "https://bakedle.com",
               });
+              return;
             } catch (error) {
+              // The user closed the share sheet: nothing to do.
+              if (
+                error instanceof DOMException &&
+                error.name === "AbortError"
+              ) {
+                return;
+              }
               console.error(error);
+              // Any other failure falls through to copying instead.
             }
-          } else {
-            output += " https://bakedle.com";
-            try {
-              await navigator.clipboard.writeText(output);
-              toast.success("Results copied to clipboard.");
-            } catch (error) {
-              console.error(error);
-            }
+          }
+
+          output += " https://bakedle.com";
+          try {
+            await navigator.clipboard.writeText(output);
+            toast.success("Results copied to clipboard.");
+          } catch (error) {
+            console.error(error);
+            toast.error("Couldn't share or copy your results.");
           }
         }}
       >
