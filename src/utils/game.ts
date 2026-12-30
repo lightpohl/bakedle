@@ -57,20 +57,25 @@ const useDebugGameNumber = () => {
   return debugGameNumber ? debugGameNumber.padStart(3, "0") : null;
 };
 
-export const useDailyGame = () => {
-  const dateString = useDateString();
-  const debugGameNumber = useDebugGameNumber();
-  const today = new Date(dateString);
-
-  const timeDifference = today.getTime() - START_DATE.getTime();
+/** The number of the bake served on a date, or a number of days before it. */
+export const getGameNumber = (dateString: string, daysAgo = 0) => {
+  const timeDifference = new Date(dateString).getTime() - START_DATE.getTime();
   // Round, not ceil: across a DST change two local midnights are 23 or 25 hours apart.
   const dayDifference = Math.round(timeDifference / (1000 * 3600 * 24));
-  const gameNumber = debugGameNumber
-    ? debugGameNumber
-    : `${(dayDifference % GAME_COUNT) + 1}`.padStart(3, "0");
 
+  return `${((dayDifference - daysAgo) % GAME_COUNT) + 1}`.padStart(3, "0");
+};
+
+/** Split a prompt like "12 servings. 350°F. Bundt pan." into one clue per sentence. */
+export const getClues = (prompt: string) =>
+  prompt
+    .trim()
+    .replace(/([.!?])\s+(?=[A-Z0-9])/g, "$1\n")
+    .split("\n");
+
+export const useGame = (gameNumber: string) => {
   const { data, error, isLoading } = useQuery({
-    queryKey: ["game", dateString],
+    queryKey: ["game", gameNumber],
     queryFn: () => getGame(gameNumber),
     refetchOnWindowFocus: false,
   });
@@ -83,7 +88,7 @@ export const useDailyGame = () => {
 
   useEffect(() => {
     if (error || hasNoGame) {
-      toast.error("Unable to load today's game");
+      toast.error("Unable to load this bake");
     }
   }, [error, hasNoGame]);
 
@@ -92,4 +97,11 @@ export const useDailyGame = () => {
     error,
     isLoading,
   };
+};
+
+export const useDailyGame = () => {
+  const dateString = useDateString();
+  const debugGameNumber = useDebugGameNumber();
+
+  return useGame(debugGameNumber ?? getGameNumber(dateString));
 };

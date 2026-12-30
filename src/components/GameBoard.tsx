@@ -3,26 +3,34 @@ import { Game } from "../utils/game";
 import { Guess } from "../utils/guess";
 import { GameDisplay } from "./GameDisplay";
 import { NumPad } from "./NumPad";
-import { ShareButton } from "./ShareButton";
 
-import classes from "./DailyGame.module.css";
-import { Save, useSave } from "../utils/user";
+import classes from "./GameBoard.module.css";
+import { Progress } from "../utils/user";
 
 const MAX_INPUT_LENGTH = 3;
 
-interface DailyGameProps {
+interface GameBoardProps {
   activeGame: Game;
-  onGameOver: (save: Save, hasWon: boolean) => void;
+  /** Shown above the bake's name, e.g. today's date. */
+  label: string;
+  save: Progress;
+  updateSave: (partialSave: Partial<Progress>) => void;
+  onGameOver?: (hasWon: boolean) => void;
   disableKeyboard?: boolean;
+  /** Actions shown once the game is over. */
+  children?: React.ReactNode;
 }
 
-export const DailyGame = ({
+export const GameBoard = ({
   activeGame,
+  label,
+  save,
+  updateSave,
   disableKeyboard,
   onGameOver,
-}: DailyGameProps) => {
+  children,
+}: GameBoardProps) => {
   const [enableKeyboard, setEnableKeyboard] = useState(true);
-  const { save, updateSave } = useSave();
 
   const activeGuess = save.guesses.find((guess) => guess.state === "ACTIVE");
 
@@ -33,7 +41,8 @@ export const DailyGame = ({
 
   useEffect(() => {
     if (!save.done && (hasSolved || hasFailed)) {
-      onGameOver(updateSave({ done: true }), hasSolved);
+      updateSave({ done: true });
+      onGameOver?.(hasSolved);
     }
   }, [hasSolved, hasFailed, save.done, onGameOver, updateSave]);
 
@@ -88,6 +97,7 @@ export const DailyGame = ({
     <>
       <GameDisplay
         game={activeGame}
+        label={label}
         guesses={save.guesses}
         hasSolved={hasSolved}
         hasFailed={hasFailed}
@@ -130,9 +140,7 @@ export const DailyGame = ({
           </div>
         </div>
       ) : null}
-      {isGameOver ? (
-        <ShareButton game={activeGame} guesses={save.guesses} />
-      ) : null}
+      {isGameOver ? children : null}
     </>
   );
 };

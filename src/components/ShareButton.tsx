@@ -27,7 +27,7 @@ export const ShareButton = ({ game, guesses }: ShareButtonProps) => {
           if (correctIndex !== -1) {
             output += ` ${correctIndex + 1}/${MAX_GUESSES} `;
           } else {
-            output += `X/${MAX_GUESSES} `;
+            output += ` X/${MAX_GUESSES} `;
           }
 
           for (const guess of guesses) {

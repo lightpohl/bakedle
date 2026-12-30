@@ -1,5 +1,4 @@
-import { useDateString } from "../utils/date";
-import { Game } from "../utils/game";
+import { Game, getClues } from "../utils/game";
 import { Guess } from "../utils/guess";
 import { useRandomItem } from "../utils/random";
 import classes from "./GameDisplay.module.css";
@@ -33,6 +32,7 @@ const FAILURE_MESSAGES = [
 
 interface GameDisplayProps {
   game: Game;
+  label: string;
   guesses: Guess[];
   hasSolved: boolean;
   hasFailed: boolean;
@@ -40,15 +40,19 @@ interface GameDisplayProps {
 
 export const GameDisplay = ({
   game,
+  label,
   guesses,
   hasSolved,
   hasFailed,
 }: GameDisplayProps) => {
-  const dateString = useDateString();
   const successMessage = useRandomItem(SUCCESS_MESSAGES);
   const failureMessager = useRandomItem(FAILURE_MESSAGES);
 
   const isGameOver = hasSolved || hasFailed;
+  const clues = getClues(game.prompt);
+  const missCount = guesses.filter(
+    (guess) => guess.state === "INCORRECT",
+  ).length;
   const answer =
     game.solution[0] === game.solution[1]
       ? game.solution[0]
@@ -57,9 +61,24 @@ export const GameDisplay = ({
   return (
     <div className={classes.gameDisplay}>
       <img src={game.image} alt={game.description} />
-      <p className={classes.date}>{dateString}</p>
+      <p className={classes.date}>{label}</p>
       <p className={classes.description}>{game.description}</p>
-      <p className={classes.prompt}>{game.prompt}</p>
+      {isGameOver ? (
+        <p className={classes.prompt}>{game.prompt}</p>
+      ) : (
+        <ol className={classes.clues} aria-label="Clues" aria-live="polite">
+          {clues.map((clue, index) =>
+            index < missCount ? (
+              <li key={index}>{clue}</li>
+            ) : (
+              <li key={index} className={classes.lockedClue}>
+                <span aria-hidden>🔒</span> Clue {index + 1}
+                <span className="sr-only"> locked</span>
+              </li>
+            ),
+          )}
+        </ol>
+      )}
       {isGameOver ? (
         <>
           <p className={classes.answer}>{answer} mins</p>

@@ -1,6 +1,6 @@
 # [Bakedle](https://bakedle.pages.dev/)
 
-Daily puzzle game: guess the baking time for recipes. 5 attempts, hints provided (⬇️ too high, ⬆️ too low, 🔴 close). Solution is a range.
+Daily puzzle game: guess the baking time for recipes. 5 attempts, hints provided (⬇️ too high, ⬆️ too low, 🔴 close). Each miss also unlocks a clue from the recipe. Solution is a range.
 
 ## Tech Stack
 
@@ -12,6 +12,7 @@ Daily puzzle game: guess the baking time for recipes. 5 attempts, hints provided
 ## Features
 
 - Rotating daily puzzles
+- Leftovers: replay past bakes without affecting stats
 - Stats tracking (streak, distribution)
 - Shareable results
 

@@ -7,6 +7,12 @@ export interface Guess {
   state: GuessState;
 }
 
+export const createGuesses = (): Guess[] =>
+  Array.from({ length: MAX_GUESSES }, (_, index) => ({
+    guess: "",
+    state: index === 0 ? "ACTIVE" : "INACTIVE",
+  }));
+
 export const getSolutionDirection = (
   guess: string,
   solution: number[],

@@ -1,0 +1,33 @@
+.actionButton {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bolder;
+  color: var(--color-primary-hex);
+  border: 2px solid var(--color-primary-hex);
+  border-radius: var(--border-radius);
+  transition: transform 0.3s ease-in-out;
+}
+
+.actionButton:focus-visible {
+  transform: scale(1.05);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .actionButton:hover {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion) {
+  .actionButton:hover,
+  .actionButton:focus-visible {
+    transform: none;
+    text-decoration: underline;
+  }
+}

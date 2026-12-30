@@ -1,11 +1,14 @@
 import { useCallback, useMemo, useState } from "react";
 import { addDays, useDateString } from "./date";
-import { Guess } from "./guess";
+import { createGuesses, Guess } from "./guess";
 
-export interface Save {
-  date: string;
+export interface Progress {
   guesses: Guess[];
   done: boolean;
+}
+
+export interface Save extends Progress {
+  date: string;
 }
 
 export const useSave = () => {
@@ -23,13 +26,7 @@ export const useSave = () => {
 
     return {
       date: dateString,
-      guesses: [
-        { guess: "", state: "ACTIVE" },
-        { guess: "", state: "INACTIVE" },
-        { guess: "", state: "INACTIVE" },
-        { guess: "", state: "INACTIVE" },
-        { guess: "", state: "INACTIVE" },
-      ] as Guess[],
+      guesses: createGuesses(),
       done: false,
     };
   }, [dateString]);

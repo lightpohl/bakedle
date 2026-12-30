@@ -57,10 +57,6 @@ button:hover {
   color: var(--color-primary-hex);
 }
 
-.warning-text {
-  color: blueviolet;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -82,9 +78,5 @@ button:hover {
   :root {
     --color-primary-hex: #89cff0;
     --color-primary-raw-rgb: 137, 207, 240;
-  }
-
-  .warning-text {
-    color: yellow;
   }
 }

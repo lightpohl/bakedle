@@ -1,0 +1,10 @@
+.countdown {
+  margin: 0;
+  margin-top: 16px;
+  text-align: center;
+  font-weight: bolder;
+}
+
+.countdown a {
+  color: var(--color-primary-hex);
+}

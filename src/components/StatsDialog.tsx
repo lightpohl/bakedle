@@ -1,4 +1,5 @@
 import { Stats } from "../utils/user";
+import { MAX_GUESSES } from "../utils/guess";
 import { Dialog } from "./Dialog";
 
 import classes from "./StatsDialog.module.css";
@@ -27,6 +28,12 @@ export const StatsDialog = ({
     ? parseFloat((totalGuesses / solvedGames).toFixed(1))
     : "?";
 
+  const guessCounts = Array.from(
+    { length: MAX_GUESSES },
+    (_, index) => stats.distribution[index + 1] ?? 0,
+  );
+  const maxCount = Math.max(...guessCounts, 1);
+
   return (
     <Dialog title="Stats" show={show} onClose={onClose}>
       <>
@@ -54,6 +61,24 @@ export const StatsDialog = ({
             <div>{stats.maxStreak}</div>
           </div>
         </div>
+        <h2 className={classes.chartTitle}>Solved in</h2>
+        <ol className={classes.chart}>
+          {guessCounts.map((count, index) => (
+            <li key={index} className={classes.chartRow}>
+              <span className="sr-only">
+                {index + 1} {index === 0 ? "guess" : "guesses"}: {count}
+              </span>
+              <span aria-hidden>{index + 1}</span>
+              <div className={classes.chartTrack} aria-hidden>
+                <div
+                  className={classes.chartBar}
+                  style={{ flexBasis: `${(count / maxCount) * 100}%` }}
+                />
+                <span>{count}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
       </>
     </Dialog>
   );
