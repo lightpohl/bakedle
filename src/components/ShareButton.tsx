@@ -48,7 +48,7 @@ export const ShareButton = ({ game, guesses }: ShareButtonProps) => {
             await window.navigator.share({
               title: "BAKEDLE",
               text: output,
-              url: "https://bakedle.com",
+              url: "https://bakedle.pages.dev",
             });
             return;
           } catch (error) {
@@ -61,7 +61,7 @@ export const ShareButton = ({ game, guesses }: ShareButtonProps) => {
           }
         }
 
-        output += " https://bakedle.com";
+        output += " https://bakedle.pages.dev";
         try {
           await navigator.clipboard.writeText(output);
           toast.success("Results copied to clipboard.");
