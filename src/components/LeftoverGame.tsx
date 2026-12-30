@@ -3,6 +3,7 @@ import { Leftover } from "../utils/leftovers";
 import { Progress } from "../utils/user";
 import { ActionButton } from "./ActionButton";
 import { GameBoard } from "./GameBoard";
+import { LoadError } from "./LoadError";
 import { Spinner } from "./Spinner";
 
 interface LeftoverGameProps {
@@ -20,10 +21,10 @@ export const LeftoverGame = ({
   onClose,
   disableKeyboard,
 }: LeftoverGameProps) => {
-  const { game } = useGame(leftover.gameNumber);
+  const { game, hasFailedToLoad, retry } = useGame(leftover.gameNumber);
 
   if (!game) {
-    return <Spinner />;
+    return hasFailedToLoad ? <LoadError onRetry={retry} /> : <Spinner />;
   }
 
   return (

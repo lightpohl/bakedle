@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useBakeTimer } from "../utils/bakeTimer";
 import { Game } from "../utils/game";
-import { Guess } from "../utils/guess";
+import { getIsNearSolution, Guess } from "../utils/guess";
 import { GameDisplay } from "./GameDisplay";
 import { GameOver } from "./GameOver";
 import { NumPad } from "./NumPad";
@@ -102,8 +102,11 @@ export const GameBoard = ({
   const { bakingMinutes, startBaking } = useBakeTimer(onSubmit);
   const isBaking = bakingMinutes !== null;
 
+  // Nothing bakes for 0 minutes, so don't let it use up a try.
+  const canBake = parseInt(activeGuess?.guess ?? "") > 0;
+
   const handleBake = () => {
-    if (activeGuess?.guess && !isBaking) {
+    if (activeGuess && canBake && !isBaking) {
       startBaking(parseInt(activeGuess.guess));
     }
   };
@@ -131,6 +134,9 @@ export const GameBoard = ({
           <GameOver
             game={activeGame}
             hasSolved={hasSolved}
+            wasClose={save.guesses.some((guess) =>
+              getIsNearSolution(guess.guess, activeGame.solution),
+            )}
             actions={actions}
             footnote={footnote}
           />
@@ -140,6 +146,7 @@ export const GameBoard = ({
               onChange={handleChange}
               onSubmit={handleBake}
               value={activeGuess.guess}
+              canSubmit={canBake}
               enableKeyboard={enableKeyboard && !disableKeyboard}
             />
             <input

@@ -11,6 +11,7 @@ interface NumPadProps {
   onChange: (value: string) => void;
   onSubmit: () => void;
   value: string;
+  canSubmit: boolean;
   enableKeyboard?: boolean;
 }
 
@@ -18,6 +19,7 @@ export const NumPad = ({
   onChange,
   onSubmit,
   value,
+  canSubmit,
   enableKeyboard = false,
 }: NumPadProps) => {
   const [pressedKey, setPressedKey] = useState("");
@@ -26,6 +28,18 @@ export const NumPad = ({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) {
         return;
+      }
+
+      const isEditKey = /^[0-9]$/.test(e.key) || e.key === "Backspace";
+      const focused = document.activeElement;
+      // Closing a dialog puts focus back on its header button, where Enter would
+      // open it again. Typing a guess drops that focus so Enter submits instead.
+      if (
+        isEditKey &&
+        focused instanceof HTMLElement &&
+        !focused.closest("[data-numpad]")
+      ) {
+        focused.blur();
       }
 
       if (/^[0-9]$/.test(e.key)) {
@@ -80,7 +94,7 @@ export const NumPad = ({
       <button
         type="button"
         className={classes.bake}
-        disabled={!value}
+        disabled={!canSubmit}
         onClick={onSubmit}
       >
         Bake!

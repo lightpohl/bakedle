@@ -1,0 +1,13 @@
+.loadError {
+  place-self: center;
+  display: grid;
+  grid-template-rows: auto 48px;
+  gap: 16px;
+  text-align: center;
+}
+
+.loadError p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}

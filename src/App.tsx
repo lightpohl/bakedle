@@ -7,6 +7,7 @@ import { GameBoard } from "./components/GameBoard";
 import { HelpIcon, StatsIcon } from "./components/Icons";
 import { HelpDialog } from "./components/HelpDialog";
 import { LeftoverGame } from "./components/LeftoverGame";
+import { LoadError } from "./components/LoadError";
 import { ShareButton } from "./components/ShareButton";
 import { Spinner } from "./components/Spinner";
 import { useDailyGame } from "./utils/game";
@@ -29,7 +30,7 @@ function App() {
   const { stats, updateStats } = useStats();
   const { save, updateSave } = useSave();
   const { leftover, startLeftover, updateLeftover } = useLeftovers();
-  const { game } = useDailyGame();
+  const { game, hasFailedToLoad, retry } = useDailyGame();
   const dateString = useDateString();
 
   const disableKeyboard = showHelp || showStats;
@@ -117,6 +118,8 @@ function App() {
                 }
                 footnote={<Countdown dateString={dateString} />}
               />
+            ) : hasFailedToLoad ? (
+              <LoadError onRetry={retry} />
             ) : (
               <Spinner />
             )}

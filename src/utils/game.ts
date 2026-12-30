@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo } from "react";
-import toast from "react-hot-toast";
+import { useMemo } from "react";
 import { useDateString } from "./date";
 
 const START_DATE = new Date("07/29/2024");
@@ -74,7 +73,7 @@ export const getClues = (prompt: string) =>
     .split("\n");
 
 export const useGame = (gameNumber: string) => {
-  const { data, error, isLoading } = useQuery({
+  const { data, isLoading, refetch } = useQuery({
     queryKey: ["game", gameNumber],
     queryFn: () => getGame(gameNumber),
     refetchOnWindowFocus: false,
@@ -84,18 +83,10 @@ export const useGame = (gameNumber: string) => {
     return data ? parseRawGame(data) : null;
   }, [data]);
 
-  const hasNoGame = !isLoading && !game;
-
-  useEffect(() => {
-    if (error || hasNoGame) {
-      toast.error("Unable to load this bake");
-    }
-  }, [error, hasNoGame]);
-
   return {
     game,
-    error,
-    isLoading,
+    hasFailedToLoad: !isLoading && !game,
+    retry: () => void refetch(),
   };
 };
 
