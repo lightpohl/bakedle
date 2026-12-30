@@ -1,11 +1,7 @@
 import { useCallback, useState } from "react";
-import { getGameNumber } from "./game";
 import { createGuesses } from "./guess";
+import { getPastGameNumbers } from "./schedule";
 import { Progress } from "./user";
-
-// The bakes loop, so the oldest ones are also the next dailies. Only serving
-// the last 300 of 401 keeps leftovers from spoiling the coming 100 days.
-const LEFTOVER_DAYS = 300;
 
 export interface Leftover extends Progress {
   gameNumber: string;
@@ -18,9 +14,7 @@ interface LeftoversSave {
 }
 
 const pickLeftover = (dateString: string, served: string[]) => {
-  const pool = Array.from({ length: LEFTOVER_DAYS }, (_, index) =>
-    getGameNumber(dateString, index + 1),
-  );
+  const pool = getPastGameNumbers(dateString);
   const fresh = pool.filter((gameNumber) => !served.includes(gameNumber));
   const options = fresh.length ? fresh : pool;
 

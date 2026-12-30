@@ -18,6 +18,13 @@ export const addDays = (dateString: string, days: number) => {
   return formatDate(date);
 };
 
+/** Whole calendar days from one MM/DD/YYYY date to another. */
+export const getDaysBetween = (from: string, to: string) => {
+  const timeDifference = new Date(to).getTime() - new Date(from).getTime();
+  // Round, not ceil: across a DST change two local midnights are 23 or 25 hours apart.
+  return Math.round(timeDifference / (1000 * 3600 * 24));
+};
+
 export const useDateString = () => {
   const debugDate = useDebugDate();
   const dateString = useMemo(

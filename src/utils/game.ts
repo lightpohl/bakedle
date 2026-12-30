@@ -1,9 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useDateString } from "./date";
-
-const START_DATE = new Date("07/29/2024");
-const GAME_COUNT = 401;
+import { getGameNumber } from "./schedule";
 
 export interface Game {
   description: string;
@@ -54,15 +52,6 @@ const useDebugGameNumber = () => {
   }, []);
 
   return debugGameNumber ? debugGameNumber.padStart(3, "0") : null;
-};
-
-/** The number of the bake served on a date, or a number of days before it. */
-export const getGameNumber = (dateString: string, daysAgo = 0) => {
-  const timeDifference = new Date(dateString).getTime() - START_DATE.getTime();
-  // Round, not ceil: across a DST change two local midnights are 23 or 25 hours apart.
-  const dayDifference = Math.round(timeDifference / (1000 * 3600 * 24));
-
-  return `${((dayDifference - daysAgo) % GAME_COUNT) + 1}`.padStart(3, "0");
 };
 
 /** Split a prompt like "12 servings. 350°F. Bundt pan." into one clue per sentence. */
