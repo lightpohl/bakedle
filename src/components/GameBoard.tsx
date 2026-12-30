@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import { useBakeTimer } from "../utils/bakeTimer";
 import { Game } from "../utils/game";
 import { Guess } from "../utils/guess";
 import { GameDisplay } from "./GameDisplay";
+import { GameOver } from "./GameOver";
 import { NumPad } from "./NumPad";
+import { Timer } from "./Timer";
 
 import classes from "./GameBoard.module.css";
 import { Progress } from "../utils/user";
@@ -11,24 +14,23 @@ const MAX_INPUT_LENGTH = 3;
 
 interface GameBoardProps {
   activeGame: Game;
-  /** Shown above the bake's name, e.g. today's date. */
-  label: string;
   save: Progress;
   updateSave: (partialSave: Partial<Progress>) => void;
   onGameOver?: (hasWon: boolean) => void;
   disableKeyboard?: boolean;
-  /** Actions shown once the game is over. */
-  children?: React.ReactNode;
+  /** Two buttons shown once the game is over. */
+  actions: React.ReactNode;
+  footnote?: React.ReactNode;
 }
 
 export const GameBoard = ({
   activeGame,
-  label,
   save,
   updateSave,
   disableKeyboard,
   onGameOver,
-  children,
+  actions,
+  footnote,
 }: GameBoardProps) => {
   const [enableKeyboard, setEnableKeyboard] = useState(true);
 
@@ -60,6 +62,10 @@ export const GameBoard = ({
   };
 
   const handleChange = (newValue: string) => {
+    if (isBaking) {
+      return;
+    }
+
     const newGuesses = save.guesses.map((guess) => {
       if (guess.state === "ACTIVE") {
         return {
@@ -93,25 +99,46 @@ export const GameBoard = ({
     updateSave({ guesses: newGuesses });
   };
 
+  const { bakingMinutes, startBaking } = useBakeTimer(onSubmit);
+  const isBaking = bakingMinutes !== null;
+
+  const handleBake = () => {
+    if (activeGuess?.guess && !isBaking) {
+      startBaking(parseInt(activeGuess.guess));
+    }
+  };
+
   return (
-    <>
+    <div className={classes.board}>
       <GameDisplay
         game={activeGame}
-        label={label}
+        missCount={
+          save.guesses.filter((guess) => guess.state === "INCORRECT").length
+        }
+        isBaking={isBaking}
+        hasSolved={hasSolved}
+        isGameOver={isGameOver}
+      />
+      <Timer
+        game={activeGame}
         guesses={save.guesses}
         hasSolved={hasSolved}
-        hasFailed={hasFailed}
+        isGameOver={isGameOver}
+        bakingMinutes={bakingMinutes}
       />
-      {activeGuess ? (
-        <div className={classes.actionsWrapper}>
-          <div className={classes.numPadWrapper}>
+      <div className={classes.controls}>
+        {isGameOver ? (
+          <GameOver
+            game={activeGame}
+            hasSolved={hasSolved}
+            actions={actions}
+            footnote={footnote}
+          />
+        ) : activeGuess ? (
+          <>
             <NumPad
               onChange={handleChange}
-              onSubmit={() => {
-                if (activeGuess?.guess) {
-                  onSubmit();
-                }
-              }}
+              onSubmit={handleBake}
               value={activeGuess.guess}
               enableKeyboard={enableKeyboard && !disableKeyboard}
             />
@@ -128,19 +155,9 @@ export const GameBoard = ({
               onFocus={() => setEnableKeyboard(false)}
               onBlur={() => setEnableKeyboard(true)}
             />
-          </div>
-          <div className={classes.bakeButtonWrapper}>
-            <button
-              disabled={!activeGuess?.guess}
-              type="button"
-              onClick={onSubmit}
-            >
-              Bake!
-            </button>
-          </div>
-        </div>
-      ) : null}
-      {isGameOver ? children : null}
-    </>
+          </>
+        ) : null}
+      </div>
+    </div>
   );
 };

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="heat" cx=".5" cy=".95" r=".85">
+      <stop offset="0" stop-color="#b8551a" />
+      <stop offset="1" stop-color="#0d1522" />
+    </radialGradient>
+    <clipPath id="loaf">
+      <path d="M112 330c0-88 62-134 144-134s144 46 144 134c0 24-15 38-40 38H152c-25 0-40-14-40-38z" />
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#3b73b9" />
+  <g id="art">
+    <rect x="112" y="52" width="288" height="30" rx="15" fill="#fff" />
+    <rect x="52" y="112" width="408" height="340" rx="58" fill="#0d1522" />
+    <rect x="76" y="136" width="360" height="292" rx="38" fill="url(#heat)" />
+    <path d="M76 376h360" stroke="#ffbd3e" stroke-opacity=".55" stroke-width="12" />
+    <g clip-path="url(#loaf)">
+      <path d="M100 180h312v200H100z" fill="#ffbd3e" />
+      <path d="M100 318c90 34 222 34 312 0v70H100z" fill="#e0902a" />
+      <path d="M168 290l38-44M232 290l38-44M296 290l38-44" stroke="#fff0c9" stroke-width="24" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

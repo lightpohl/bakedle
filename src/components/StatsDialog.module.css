@@ -8,22 +8,24 @@
 }
 
 .statRow + .statRow {
-  margin-top: 32px;
+  margin-top: 20px;
 }
 
 .statItem {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   text-align: center;
 }
 
-.statItem > div:first-child {
-  font-weight: bolder;
+.statItem > div:last-child {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .chartTitle {
-  margin: 32px 0 8px;
+  margin: 24px 0 8px;
   font-size: 1rem;
   text-align: center;
 }

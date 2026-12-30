@@ -1,7 +1,24 @@
 {
+  "name": "BAKEDLE",
+  "short_name": "Bakedle",
+  "description": "Guess the recipe's baking time in five tries. A new bake every day.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en-US",
+  "dir": "auto",
+  "categories": ["games", "food"],
   "theme_color": "#3b73b9",
-  "background_color": "#ffffff",
+  "background_color": "#3b73b9",
   "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon192_rounded.png",
+      "type": "image/png"
+    },
     {
       "purpose": "maskable",
       "sizes": "512x512",
@@ -14,10 +31,5 @@
       "src": "icon512_rounded.png",
       "type": "image/png"
     }
-  ],
-  "orientation": "any",
-  "display": "standalone",
-  "dir": "auto",
-  "lang": "en-US",
-  "name": "BAKEDLE"
+  ]
 }

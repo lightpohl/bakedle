@@ -1,112 +1,108 @@
+/* The whole game fits in the visible screen. Below 500px tall there isn't
+   room for every part, so the page scrolls instead of squashing them. */
+.shell {
+  container-type: size;
+  height: max(100vh, 500px);
+  height: max(100dvh, 500px);
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.oven {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 4px 16px 14px;
+  background: var(--enamel);
+  color: white;
+}
+
 .header {
-  padding: 8px 16px;
-  margin-bottom: 32px;
-}
-
-.nav {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  height: 44px;
+  margin-bottom: 10px;
 }
 
-.nav > ul {
-  all: unset;
-  box-sizing: border-box;
-  display: flex;
-  list-style: none;
-}
-
-.nav > ul > li {
-  padding: 4px;
-  text-transform: uppercase;
-  background: white;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  font-size: 2rem;
-  font-weight: bolder;
-  line-height: 1;
-  transition: transform 0.3s ease-in-out;
-}
-
-.nav > ul > li + li {
-  margin-left: 8px;
-}
-
-.nav > ul > li > a {
-  color: black;
-  display: block;
-  padding: 4px 8px;
+.logo {
+  color: inherit;
+  font: 800 1.875rem/1 var(--font-title);
+  letter-spacing: 0.02em;
   text-decoration: none;
-  border: none;
-  outline: none;
+  text-transform: uppercase;
 }
 
-.nav > ul > li > a:hover,
-.nav > ul > li > a:visited,
-.nav > ul > li > a:focus {
-  color: black;
+.label {
+  flex: 1;
+  margin: 0;
+  padding: 0 10px;
+  white-space: nowrap;
 }
 
-.nav > ul > li > button {
-  all: unset;
-  box-sizing: border-box;
-  display: block;
-  cursor: pointer;
-  padding: 4px 8px;
+.backButton,
+.iconButton {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
 }
 
-.nav > ul > li:focus-within {
-  transform: scale(1.05);
+.backButton {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.nav > ul > li:focus-within {
-  outline: 2px solid var(--color-primary-hex);
+.iconButton {
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.iconButton svg {
+  width: 24px;
+  height: 24px;
 }
 
 .main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  min-height: 0;
+  display: grid;
 }
 
-.footer {
-  margin-top: 128px;
-  text-align: center;
-  font-size: 0.8rem;
-  font-weight: bolder;
-  text-transform: uppercase;
+/* react-hot-toast sets its own colors on the same element. */
+.toast.toast {
+  border-radius: var(--border-radius);
+  background: var(--wall);
+  color: var(--ink);
+  font-weight: 600;
 }
 
-.footer a {
-  color: var(--color-primary-hex);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nav > ul > li:hover {
-    transform: scale(1.05);
+@container (max-height: 700px) {
+  .oven {
+    padding: 0 14px 9px;
   }
 
-  .footer a:hover {
-    color: red;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .nav > ul > li {
-    background: #111;
-    border: 1px solid white;
+  .header {
+    margin-bottom: 7px;
   }
 
-  .nav > ul > li > a,
-  .nav > ul > li > a:hover,
-  .nav > ul > li > a:visited,
-  .nav > ul > li > a:focus {
-    color: white;
+  .logo {
+    font-size: 1.625rem;
   }
 }
 
-@media (prefers-reduced-motion) {
-  .nav > ul > li:hover,
-  .nav > ul > li:focus-within {
-    transform: none;
+@media (min-width: 620px) and (min-height: 620px) {
+  .shell {
+    height: min(calc(100vh - 56px), 860px);
+    margin-top: max(28px, calc(50vh - 430px));
+    border-radius: 26px;
+    box-shadow:
+      0 0 0 9px #10151d,
+      0 22px 40px -8px rgba(0, 0, 0, 0.45);
+  }
+
+  .oven {
+    border-radius: 26px;
   }
 }

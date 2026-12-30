@@ -1,4 +1,7 @@
 import { Dialog } from "./Dialog";
+import { CoffeeIcon } from "./Icons";
+
+import classes from "./HelpDialog.module.css";
 
 interface HelpDialogProps {
   onClose: () => void;
@@ -11,11 +14,12 @@ export const HelpDialog = ({ onClose, show }: HelpDialogProps) => {
       <>
         <p>Guess the TOTAL baking time (minutes) in 5 attempts.</p>
         <p>
-          Start with just the photo and name. Each miss points you in the right
-          direction and unlocks a clue 🔒 from the recipe.
+          Start with just the photo and name. Each miss shades out the times it
+          rules out and unlocks a clue from the recipe.
         </p>
         <p>
-          🔴 will appear next to an incorrect guess if you're getting close.
+          Arrows show which way to go. Pale guesses are raw and black ones are
+          burnt. Gold or brown means you're close.
         </p>
         <p>
           Still hungry after today's bake? Leftovers are past bakes that don't
@@ -25,6 +29,19 @@ export const HelpDialog = ({ onClose, show }: HelpDialogProps) => {
           Good luck on today's <span className="bake-text">Bake</span>
           dle!
         </p>
+        <p>
+          These soggy bottoms made by{" "}
+          <a href="https://lightpohl.me">@lightpohl</a>
+        </p>
+        <a
+          className={classes.donate}
+          href="https://ko-fi.com/lightpohl"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <CoffeeIcon />
+          Buy the baker a coffee
+        </a>
       </>
     </Dialog>
   );

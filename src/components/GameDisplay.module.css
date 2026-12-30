@@ -1,67 +1,117 @@
-.gameDisplay {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.door {
+  position: relative;
+  min-height: 0;
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--glass);
+  box-shadow:
+    0 0 0 2px var(--enamel-edge),
+    0 -2px 0 2px var(--enamel-shine),
+    0 0 44px 6px var(--oven-glow);
 }
 
-.gameDisplay img {
-  max-width: 320px;
-  border-radius: var(--border-radius);
+.door img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
-.answer,
-.date,
-.description,
-.prompt {
+/* The oven light, over the photo's edges. */
+.door::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 10px;
+  pointer-events: none;
+  box-shadow: inset 0 0 26px var(--oven-shade);
+  transition: box-shadow 0.5s;
+}
+
+.door.lit::after {
+  box-shadow:
+    inset 0 0 0 4px var(--gold),
+    inset 0 0 60px rgba(255, 189, 62, 0.8);
+}
+
+.door.baking::after {
+  animation: heat 0.7s ease-in-out;
+}
+
+@keyframes heat {
+  50% {
+    box-shadow: inset 0 0 70px rgba(255, 138, 31, 0.87);
+  }
+}
+
+.name {
   margin: 0;
-  margin-top: 16px;
-  text-align: center;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.15;
   text-wrap: balance;
-}
-
-.answer,
-.date {
-  font-weight: bolder;
 }
 
 .clues {
-  list-style: none;
-  margin: 0;
-  margin-top: 16px;
+  margin: 4px 0 0;
   padding: 0;
+  list-style: none;
+}
+
+.clues li {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-align: center;
-  text-wrap: balance;
+  gap: 6px;
 }
 
-.lockedClue {
-  opacity: 0.7;
+.clues svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
 }
 
-.endMessage {
-  text-align: center;
-  text-wrap: balance;
-  font-weight: bolder;
+.hiddenClue {
+  visibility: hidden;
 }
 
-.source {
-  text-transform: uppercase;
-  font-weight: bolder;
-  color: var(--color-primary-hex);
+.lockedLabel {
+  position: absolute;
+  left: 21px;
 }
 
-.guessesContainer {
-  margin-top: 16px;
-  display: flex;
-  flex-direction: column;
-  max-width: 320px;
-  width: 100%;
+@container (max-height: 700px) {
+  .door {
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .door::after {
+    inset: 6px;
+  }
+
+  .name {
+    font-size: 1.125rem;
+  }
+
+  .clues {
+    margin-top: 1px;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .clues svg {
+    margin-top: 2px;
+  }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .source:hover {
-    color: red;
+@media (prefers-reduced-motion) {
+  .door::after {
+    transition: none;
+  }
+
+  .door.baking::after {
+    animation: none;
   }
 }

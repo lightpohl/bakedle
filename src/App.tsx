@@ -4,6 +4,7 @@ import { Toaster } from "react-hot-toast";
 import { ActionButton } from "./components/ActionButton";
 import { Countdown } from "./components/Countdown";
 import { GameBoard } from "./components/GameBoard";
+import { HelpIcon, StatsIcon } from "./components/Icons";
 import { HelpDialog } from "./components/HelpDialog";
 import { LeftoverGame } from "./components/LeftoverGame";
 import { ShareButton } from "./components/ShareButton";
@@ -50,73 +51,78 @@ function App() {
 
   return (
     <>
-      <header className={classes.header}>
-        <nav className={classes.nav}>
-          <ul>
-            <li>
-              <a href="/">
-                <span className="bake-text">Bake</span>dle
-              </a>
-            </li>
-            <li>
-              <button
-                type="button"
-                aria-label="Open help"
-                onClick={() => setShowHelp(true)}
-              >
-                ❓
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                aria-label="Open stats"
-                onClick={() => setShowStats(true)}
-              >
-                📊
-              </button>
-            </li>
-          </ul>
-        </nav>
-      </header>
-      <main className={classes.main}>
-        <h1 className="sr-only">BAKEDLE</h1>
-        {isLeftoversOpen && leftover ? (
-          <LeftoverGame
-            key={leftover.gameNumber}
-            leftover={leftover}
-            updateLeftover={updateLeftover}
-            disableKeyboard={disableKeyboard}
-            onNext={openLeftovers}
-            onClose={closeLeftovers}
-          />
-        ) : game ? (
-          <GameBoard
-            activeGame={game}
-            label={dateString}
-            save={save}
-            updateSave={updateSave}
-            disableKeyboard={disableKeyboard}
-            onGameOver={(hasWon) => {
-              updateStats(getStatsAfterGame(stats, save, hasWon));
-            }}
-          >
-            <ShareButton game={game} guesses={save.guesses} />
-            <ActionButton onClick={openLeftovers}>
-              {hasOpenLeftover
-                ? "Finish your leftover"
-                : "Still hungry? Try a leftover"}
-            </ActionButton>
-            <Countdown dateString={dateString} />
-          </GameBoard>
-        ) : (
-          <Spinner />
-        )}
-      </main>
-      <footer className={classes.footer}>
-        These soggy bottoms made by{" "}
-        <a href="https://lightpohl.me">@lightpohl</a>
-      </footer>
+      <div className={classes.shell}>
+        <div className={classes.oven}>
+          <header className={classes.header}>
+            <h1 className="sr-only">BAKEDLE</h1>
+            <a className={classes.logo} href="/">
+              Bakedle
+            </a>
+            <div className={classes.label}>
+              {isLeftoversOpen ? (
+                <button
+                  type="button"
+                  className={classes.backButton}
+                  onClick={closeLeftovers}
+                >
+                  Back to today
+                </button>
+              ) : (
+                dateString
+              )}
+            </div>
+            <button
+              type="button"
+              className={classes.iconButton}
+              aria-label="Open help"
+              onClick={() => setShowHelp(true)}
+            >
+              <HelpIcon />
+            </button>
+            <button
+              type="button"
+              className={classes.iconButton}
+              aria-label="Open stats"
+              onClick={() => setShowStats(true)}
+            >
+              <StatsIcon />
+            </button>
+          </header>
+          <main className={classes.main}>
+            {isLeftoversOpen && leftover ? (
+              <LeftoverGame
+                key={leftover.gameNumber}
+                leftover={leftover}
+                updateLeftover={updateLeftover}
+                disableKeyboard={disableKeyboard}
+                onNext={openLeftovers}
+                onClose={closeLeftovers}
+              />
+            ) : game ? (
+              <GameBoard
+                activeGame={game}
+                save={save}
+                updateSave={updateSave}
+                disableKeyboard={disableKeyboard}
+                onGameOver={(hasWon) => {
+                  updateStats(getStatsAfterGame(stats, save, hasWon));
+                }}
+                actions={
+                  <>
+                    <ShareButton game={game} guesses={save.guesses} />
+                    <ActionButton onClick={openLeftovers}>
+                      {hasOpenLeftover ? "Finish leftover" : "Try a leftover"}
+                    </ActionButton>
+                  </>
+                }
+                footnote={<Countdown dateString={dateString} />}
+              />
+            ) : (
+              <Spinner />
+            )}
+          </main>
+        </div>
+      </div>
       <HelpDialog show={showHelp} onClose={() => setShowHelp(false)} />
       <StatsDialog
         show={showStats}
@@ -124,7 +130,14 @@ function App() {
         stats={stats}
         currentStreak={getCurrentStreak(stats, dateString)}
       />
-      <Toaster />
+      <Toaster
+        toastOptions={{
+          className: classes.toast,
+          success: {
+            iconTheme: { primary: "var(--gold)", secondary: "var(--gold-ink)" },
+          },
+        }}
+      />
     </>
   );
 }

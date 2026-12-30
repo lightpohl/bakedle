@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- The link preview image. Run design/render.sh to turn it into public/share.png. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bakedle share image</title>
+    <link
+      rel="stylesheet"
+      href="../node_modules/@fontsource/barlow-condensed/latin-800.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/@fontsource/barlow-semi-condensed/latin-600.css"
+    />
+    <link
+      rel="stylesheet"
+      href="../node_modules/@fontsource/barlow-semi-condensed/latin-700.css"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 540px 1fr;
+        gap: 56px;
+        align-items: center;
+        padding: 56px 64px;
+        background: #3b73b9;
+        color: #fff;
+        font: 600 38px/1.2 "Barlow Semi Condensed";
+      }
+      h1 {
+        margin: 0;
+        font: 800 163px/0.86 "Barlow Condensed";
+        letter-spacing: 0.01em;
+      }
+      p {
+        margin: 22px 0 34px;
+      }
+      .glass {
+        padding: 22px 26px 26px;
+        border-radius: 26px;
+        background: #0d1522;
+      }
+      .time {
+        color: #ffbd3e;
+        font:
+          600 80px/1 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: -0.03em;
+      }
+      .time small {
+        margin-left: 10px;
+        font: 600 32px/1 "Barlow Semi Condensed";
+        letter-spacing: 0;
+      }
+      .rail {
+        position: relative;
+        height: 28px;
+        margin: 14px 0 18px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #64809f;
+      }
+      .rail i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background: repeating-linear-gradient(
+          135deg,
+          #1d2a3d 0 9px,
+          #273750 9px 18px
+        );
+      }
+      .rail b {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background: #fff;
+      }
+      .tries {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+      .tries span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 52px;
+        border-radius: 13px;
+        box-shadow: inset 0 0 0 2.5px #42546c;
+        font-weight: 700;
+        font-size: 30px;
+      }
+      .tries svg {
+        width: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .oven {
+        height: 518px;
+        border-radius: 44px;
+        padding: 26px;
+        background: #0d1522;
+        box-shadow:
+          0 0 0 5px #2c5a95,
+          0 -5px 0 5px #6b9ad3;
+      }
+      .oven svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 26px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>BAKEDLE</h1>
+      <p>Guess the baking time in five tries.</p>
+      <div class="glass">
+        <div class="time">45<small>mins</small></div>
+        <div class="rail">
+          <i style="left: 0; width: 40.8%"></i
+          ><i style="right: 0; width: 29.3%"></i> <b style="left: 40.8%"></b
+          ><b style="left: 70.7%"></b>
+        </div>
+        <div class="tries">
+          <span style="background: #f5e9cf; color: #33260f; box-shadow: none"
+            >30<svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" /></svg
+          ></span>
+          <span
+            style="background: #30211b; box-shadow: inset 0 0 0 2.5px #97705d"
+            >90<svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" /></svg
+          ></span>
+          <span style="box-shadow: inset 0 0 0 4px #ffbd3e"></span><span></span
+          ><span></span>
+        </div>
+      </div>
+    </div>
+    <div class="oven">
+      <svg viewBox="0 0 424 466" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="heat" cx=".5" cy=".9" r=".9">
+            <stop offset="0" stop-color="#c9611f" />
+            <stop offset=".55" stop-color="#5a2a18" />
+            <stop offset="1" stop-color="#141722" />
+          </radialGradient>
+          <clipPath id="loaf">
+            <path
+              d="M50 316c0-100 72-152 162-152s162 52 162 152c0 28-17 44-46 44H96c-29 0-46-16-46-44z"
+            />
+          </clipPath>
+        </defs>
+        <path d="M0 0h424v466H0z" fill="url(#heat)" />
+        <path
+          d="M150 132q-18-20 0-40t0-40M212 122q-18-20 0-40t0-40M274 132q-18-20 0-40t0-40"
+          fill="none"
+          stroke="#ffd98a"
+          stroke-opacity=".55"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+        <path
+          d="M0 368h424"
+          stroke="#ffbd3e"
+          stroke-opacity=".7"
+          stroke-width="9"
+        />
+        <path
+          d="M40 368v98M126 368v98M212 368v98M298 368v98M384 368v98"
+          stroke="#ffbd3e"
+          stroke-opacity=".25"
+          stroke-width="6"
+        />
+        <g clip-path="url(#loaf)">
+          <path d="M40 150h344v220H40z" fill="#ffbd3e" />
+          <path d="M40 304c100 38 244 38 344 0v70H40z" fill="#e0902a" />
+          <path
+            d="M112 276l44-52M186 276l44-52M260 276l44-52"
+            stroke="#fff0c9"
+            stroke-width="25"
+            stroke-linecap="round"
+          />
+        </g>
+      </svg>
+    </div>
+  </body>
+</html>

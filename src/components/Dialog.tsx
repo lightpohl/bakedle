@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { CloseIcon } from "./Icons";
 import classes from "./Dialog.module.css";
 
 interface DialogProps {
@@ -36,15 +37,15 @@ export const Dialog = ({ children, onClose, show, title }: DialogProps) => {
       onClose={onClose}
     >
       <div className={classes.dialogHeader}>
-        <div>{title}</div>
+        <h2>{title}</h2>
         <button
           className={classes.dialogCloseButton}
           type="button"
           onClick={onClose}
-          title="Close"
+          aria-label="Close"
           ref={(ref) => (closeButtonRef.current = ref)}
         >
-          x
+          <CloseIcon />
         </button>
       </div>
       <div className={classes.dialogBody}>{children}</div>

@@ -1,134 +1,65 @@
 .numPad {
+  height: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
 }
 
-.numPadButtonWrapper {
-  display: flex;
-}
-
-.numPadButtonWrapper > button {
-  all: unset;
-  box-sizing: border-box;
-  padding: 16px 32px;
-  background: white;
-  border: 2px solid var(--color-primary-hex);
+.numPad button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
   border-radius: var(--border-radius);
-  text-align: center;
-  text-transform: uppercase;
-  transition: all 0.3s ease-in-out;
-  box-shadow: var(--box-shadow);
-  font-weight: bolder;
-  flex: 1;
+  background: var(--key);
+  color: var(--key-ink);
+  box-shadow: 0 3px 0 var(--key-edge);
+  font-size: 1.375rem;
+  font-weight: 700;
 }
 
-.numPadButtonWrapper > button:focus-visible {
-  background: rgba(var(--color-primary-raw-rgb), 0.2);
-  transform: scale(1.05);
+.numPad svg {
+  width: 24px;
+  height: 24px;
 }
 
-.numPadButtonWrapper:last-of-type {
-  grid-column: span 2;
+.numPad button:active,
+.numPad .pressed {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--key-edge);
 }
 
-@keyframes blink1 {
-  from {
-    background: white;
-    transform: scale(1);
-  }
-
-  50% {
-    background: rgba(var(--color-primary-raw-rgb), 0.2);
-    transform: scale(1.05);
-  }
-
-  to {
-    background: white;
-    transform: scale(1);
-  }
+.numPad .bake {
+  grid-column: span 4;
+  background: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: 0 3px 0 var(--gold-edge);
 }
 
-@keyframes blink2 {
-  from {
-    background: white;
-    transform: scale(1);
-  }
-
-  50% {
-    background: rgba(var(--color-primary-raw-rgb), 0.2);
-    transform: scale(1.05);
-  }
-
-  to {
-    background: white;
-    transform: scale(1);
-  }
-}
-
-.numPadButtonWrapper.blink1 > button {
-  animation: blink1 0.3s ease-in-out;
-}
-
-.numPadButtonWrapper.blink2 > button {
-  animation: blink2 0.3s ease-in-out;
+.numPad .bake:disabled {
+  background: var(--enamel-edge);
+  color: #d3deec;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .numPadButtonWrapper > button:hover {
-    background: rgba(var(--color-primary-raw-rgb), 0.2);
-    transform: scale(1.05);
+  .numPad button:not(:disabled):hover {
+    filter: brightness(0.94);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .numPadButtonWrapper > button {
-    background: black;
-  }
-
-  @keyframes blink1 {
-    from {
-      background: black;
-      transform: scale(1);
-    }
-
-    50% {
-      background: rgba(var(--color-primary-raw-rgb), 0.2);
-      transform: scale(1.05);
-    }
-
-    to {
-      background: black;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes blink2 {
-    from {
-      background: black;
-      transform: scale(1);
-    }
-
-    50% {
-      background: rgba(var(--color-primary-raw-rgb), 0.2);
-      transform: scale(1.05);
-    }
-
-    to {
-      background: black;
-      transform: scale(1);
-    }
+@container (max-height: 700px) {
+  .numPad {
+    gap: 7px;
   }
 }
 
 @media (prefers-reduced-motion) {
-  .numPadButtonWrapper > button:hover,
-  .numPadButtonWrapper > button:focus-visible {
+  .numPad button:active,
+  .numPad .pressed {
     transform: none;
-  }
-
-  .numPadButtonWrapper.blink1 > button,
-  .numPadButtonWrapper.blink2 > button {
-    animation: none;
   }
 }

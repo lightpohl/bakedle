@@ -22,22 +22,24 @@ export const LeftoverGame = ({
 }: LeftoverGameProps) => {
   const { game } = useGame(leftover.gameNumber);
 
+  if (!game) {
+    return <Spinner />;
+  }
+
   return (
-    <>
-      {game ? (
-        <GameBoard
-          activeGame={game}
-          label="Leftovers"
-          save={leftover}
-          updateSave={updateLeftover}
-          disableKeyboard={disableKeyboard}
-        >
-          <ActionButton onClick={onNext}>Another leftover</ActionButton>
-        </GameBoard>
-      ) : (
-        <Spinner />
-      )}
-      <ActionButton onClick={onClose}>Back to today's bake</ActionButton>
-    </>
+    <GameBoard
+      activeGame={game}
+      save={leftover}
+      updateSave={updateLeftover}
+      disableKeyboard={disableKeyboard}
+      actions={
+        <>
+          <ActionButton isPrimary onClick={onNext}>
+            Another leftover
+          </ActionButton>
+          <ActionButton onClick={onClose}>Back to today</ActionButton>
+        </>
+      }
+    />
   );
 };

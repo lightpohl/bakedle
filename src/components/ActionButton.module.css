@@ -1,33 +1,33 @@
 .actionButton {
-  all: unset;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 320px;
-  margin-top: 16px;
-  padding: 14px 16px;
-  text-align: center;
-  text-transform: uppercase;
-  font-weight: bolder;
-  color: var(--color-primary-hex);
-  border: 2px solid var(--color-primary-hex);
+  padding: 0 8px;
+  border: 0;
   border-radius: var(--border-radius);
-  transition: transform 0.3s ease-in-out;
+  background: var(--key);
+  color: var(--key-ink);
+  box-shadow: 0 3px 0 var(--key-edge);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.1;
 }
 
-.actionButton:focus-visible {
-  transform: scale(1.05);
+.primary {
+  background: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: 0 3px 0 var(--gold-edge);
+}
+
+.actionButton:active {
+  transform: translateY(2px);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .actionButton:hover {
-    transform: scale(1.05);
+    filter: brightness(0.94);
   }
 }
 
 @media (prefers-reduced-motion) {
-  .actionButton:hover,
-  .actionButton:focus-visible {
+  .actionButton:active {
     transform: none;
-    text-decoration: underline;
   }
 }

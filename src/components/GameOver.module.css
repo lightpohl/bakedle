@@ -1,0 +1,57 @@
+.gameOver {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 48px auto;
+  gap: 8px;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.result svg {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.result p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.footer a {
+  padding: 6px 0;
+  color: inherit;
+}
+
+@container (max-height: 700px) {
+  .gameOver {
+    grid-template-rows: minmax(0, 1fr) 44px auto;
+    gap: 5px;
+  }
+
+  .result p {
+    font-size: 1rem;
+  }
+}

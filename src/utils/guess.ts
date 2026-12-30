@@ -13,6 +13,7 @@ export const createGuesses = (): Guess[] =>
     state: index === 0 ? "ACTIVE" : "INACTIVE",
   }));
 
+/** An emoji arrow, for shared results only. The app itself uses Icons.tsx. */
 export const getSolutionDirection = (
   guess: string,
   solution: number[],
@@ -53,4 +54,24 @@ export const getIsNearSolution = (guess: string, solution: number[]) => {
   const limit = Math.max(MIN_NEAR_MINUTES, Math.round(edge * NEAR_FRACTION));
 
   return distance > 0 && distance <= limit;
+};
+
+export type Doneness = "RAW" | "UNDERBAKED" | "PERFECT" | "OVERBAKED" | "BURNT";
+
+/** How a guess would have turned out: its direction and closeness in one word. */
+export const getDoneness = (guess: string, solution: number[]): Doneness => {
+  const [min, max] = solution;
+  const guessInt = parseInt(guess);
+
+  if (guessInt >= min && guessInt <= max) {
+    return "PERFECT";
+  }
+
+  const isNear = getIsNearSolution(guess, solution);
+
+  if (guessInt > max) {
+    return isNear ? "OVERBAKED" : "BURNT";
+  }
+
+  return isNear ? "UNDERBAKED" : "RAW";
 };
